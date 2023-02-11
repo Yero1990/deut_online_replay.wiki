@@ -2,20 +2,16 @@
  NOTE: In the instructions below, the pound sign, `# `, denotes comments, 
  and the `$` denotes the user terminal command-line input
 
-### Life Cycle of a CaFe Run
-For a tale of the Life Cycle of a CaFe run, please refer to (strongly encouraged for new students/shift takers):
-[CAFE_Run_LifeCycle_pdf.pdf](https://github.com/Yero1990/cafe_online_replay/files/9580959/CAFE_Run_LifeCycle_pdf.pdf)
-
 
 ### General Instructions:
-Go to the main `cafe_online_replay` directory on the cdaq cluster: <br>
+Go to the main `deut_online_replay` directory on the cdaq cluster: <br>
 
 ```sh
 # Assuming you are on a desktop [hcdesk] machine in the Counting House, open a terminal and login to cdaql[1,2]
 $ ssh cdaql1
 
-# the following command will automatically setup the environment and take the used to the cafe online analysis directory
-$ go_analysis_cafe
+# the following command will automatically setup the environment and take the used to the deuteron online analysis directory
+$ go_analysis_deut
 ```
 
 ### How-TO: Access cdaq machines remotely:
@@ -42,7 +38,7 @@ crucial that the `DBASE/COIN/STD/standard.kinematics` file be updated accordingl
 The file has the following structure (as an example):
 
 ```sh
-# Standard Kinematics File for CaFe Fall-2022
+# Standard Kinematics File for Deuteron Spring-2023
 #
 # Loop 1: 10 cm Liquid Deuterium (LD2)
 # Loop 2: 10 cm Liquid Hydrogen (LH2)
@@ -139,7 +135,7 @@ After 	50k replay event finishes, an onlineGUI will appear with the monitorin pl
 * `REPORT_OUTPUT/(s)hms50k/` : general run information, i.e., kinematics, scaler counts/rates, efficiencies, live time, etc. 
 * `HISTOGRAMS/(s)hms50k/PDF/` : same plots from the onlineGUI, but saved in .pdf format
 
-### CaFe Sample Replay:
+### Deuteron Sample Replay:
 If 50k replay monitoring is OK, (run will most likely still be on-going) analysis of a small sample can be done 
 to get realistic estimates of the beam-on-target physics event rates, and extrapolate how long the data-taking should take.
 
