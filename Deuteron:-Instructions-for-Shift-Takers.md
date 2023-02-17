@@ -141,11 +141,11 @@ to get realistic estimates of the beam-on-target physics event rates, and extrap
 
 ```sh
 # execute cafe sample replay script
-./run_cafe_sample.sh <run_number> <kin_type> <optional_event_number>
+./run_deut_sample.sh <run_number> <kin_type> <optional_event_number>
 ```  
 The required arguments are the `<run_number>` and `<kin_type>`. If no event number is specified, it will default to 100k events. 
 
-### CaFe Full Production Replay:
+### Deuteron Full Production Replay:
 The full production replay is similar to the sample replay, but now all events are replayed and many more variables will be
 written to the output ROOTTree, making the process slower. Most importantly, the full replay REPORT information will be written to a .csv file automatically, where the user will be prompted to write a comment (or not) regarding any incident or observation regarding the run.
 ```sh
