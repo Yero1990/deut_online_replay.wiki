@@ -16,7 +16,11 @@ subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--user', '<pytho
 ### Permanently authenticating with git repositories (for experts)
 This is useful, to automatically push a self-updating runlist to GitHub repository
 so that it may be updated online and monitored live. In this particular example,
-it this feature can be used to save the `deut-2023_runlist_blank.csv`
+it this feature can be used to save the `deut-2023_runlist.csv`, link it to 
+`cyero.github.io/deuteron_2023/`, run the `plot_live.py` code to update the `index.html` file, 
+commit it, and push it to GitHub .io remotely so that the interactive live monitoring plots 
+may be updated automatically each time a new run is added to the list
+
 
 
 
