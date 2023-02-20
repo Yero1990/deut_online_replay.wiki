@@ -46,7 +46,7 @@ The file has the following structure (as an example):
 # Need to set htheta_lab to a NEGATIVE value
 # Need to set ptheta_lab to a POSITIVE value
 #
-# CaFe TARGET MASS (amu) 
+# TARGET MASS (amu) 
 # 1H   gtargmass_amu = 1.00794
 # 2H   gtargmass_amu = 2.014101
 # Be9  gtargmass_amu = 9.012182 
@@ -154,62 +154,32 @@ written to the output ROOTTree, making the process slower. Most importantly, the
 ```
 The `<kin_type>` specifies the type of study to be done and can be one of the following: <br>
 
-* `<bcm_calib>` : reserved for BCM calibration run (only scaler data will be replayed)
-* `<lumi>`      : reserved for target boiling (luminosity scan) runs on LH2 and LD2 targets
-* `<optics>`    : reserved for SHMS optics study runs (with sieve slit inserted), expect rates to be smaller than usual
 * `<heep_singles>` : reserved for H(e,e') elastic singles (using ONLY SHMS singles trigger)
 * `<heep_coin>`    : reserved for H(e,e'p) elastic coincidence runs (using SHMS+HMS coincidence trigger)
-* `<MF>`          : reserved for A(e,e'p) single proton knock-out in mean-field (MF) kinematics (Pm < 250 MeV/c) 
-* `<SRC>`         : reserved for A(e,e'p) single proton knock-out in a short-range correlated pair (Pm ~ 300 - 700 MeV/c)
+* `<deep>`         : reserved for d(e,e'p) deuteron break-up via direct proton knock-out
 
-Each of these `<kin_type>` arguments triggers very specific analysis/cuts to be done which can be modified via external input parameter files: `UTILS_CAFE/inp/set_basic_cuts.inp` (changes are reserved for experts)
+Each of these `<kin_type>` arguments triggers very specific analysis/cuts to be done which can be modified via external input parameter files: `UTILS_DEUT/inp/set_basic_cuts_deut.inp` (changes are reserved for experts)
 
-#### Technical Note on CaFe Sample/Production Replays:
-The CaFe sample/production replays consist of multiple steps outlined as follows:
+#### Technical Note on Deuteron Sample/Production Replays:
+The Deuteron sample/production replays consist of multiple steps outlined as follows:
 * `step1` raw data (.dat) file analyzed via Hall C (hcana) analyzer to generate .root file
   * during this stage, external calibration parameter / map files defined in the standard.database are read in by analyzer
   * raw output .root and .report files are placed under: <br>
     `ROOTfiles/sample/` or `ROOTfiles/prod/`  <br>
     `REPORT_OUTPUT/sample/` or `REPORT_OUTPUT/prod/` <br>
 
-* `step2` The CaFe analysis code, `baseAnalyzer.cpp(.h)` reads the `ROOTfile` and `REPORT_OUTPUT` and does the following: 
+* `step2` The Deuteron analysis code, `baseAnalyzer.cpp(.h)` reads the `ROOTfile` and `REPORT_OUTPUT` and does the following: 
   * a full detailed analysis with proper `<kin_type>`-dependent event-selection cuts
   * after full analysis replay, a report file will automatically be opened for evaluation by the shift crew
   * after shift crew closes report file, a .pdf file containing analysis plots will be opened for evaluation
   * the analyzed .root (histogram object) and .report (really a .txt file) files are placed under: <br>
-    `CAFE_OUTPUT/ROOT/` <br>
-    `CAFE_OUTPUT/REPORT/` <br>
-    `CAFE_OUTPUT/PDF/` <br>
+    `DEUT_OUTPUT/ROOT/` <br>
+    `DEUT_OUTPUT/REPORT/` <br>
+    `DEUT_OUTPUT/PDF/` <br>
 
 * `step3`(ONLY Production Replay) After a full analysis is completed and output written to the relevant directories, the 
-information from `CAFE_OUTPUT/REPORT/` will be written to a .csv file, and the user will be prompted on-terminal to write a brief comment 
+information from `DEUT_OUTPUT/REPORT/` will be written to a .csv file, and the user will be prompted on-terminal to write a brief comment 
 (or skip comment) relevant to the run in question. Then, the run information/user comment will be stored in a .csv file under: 
-`UTILS_CAFE/runlist`, 
+`UTILS_DEUT/runlist`, 
 which the user may open to keep track of the runs being stored (but please **DO NOT** modify unless indicated otherwise)
 
-#### Special Note on CaFe Sample/Production Replays for Optics:
-If the `<kin_type>: optics` is used during cafe analysis replay, i.e.,
-```sh
-# execute cafe analysis script for optics
-./run_cafe_sample.sh <run_number> optics
-# ------- or ------
-./run_cafe_prod.sh <run_number> optics
-```
-The specialized script: `UTILS_CAFE/online_scripts/plotOptics_modified.C` will be called during the analysis 
-and an output optics file will be generated under the generic name: <br>
-
-`CAFE_OUTPUT/ROOT/cafe_optics_prod(sample)_<run_number>_<evt_number>_sieve0.root` <br>
-
-The ROOTfile will contain histogram objects relevant to the optics, in particular, the 
-XY sieve pattern which can be cut (sliced) to select a near-the-edge sieve hole (use best judgement) and estimate
-the number of counts/hole/foil (this should be done by Hall C optics experts Holly Szumila-Vance, Mark Jones or
-Hall A optics expert, Dien Nguyen)
-
-#### Special Note on CaFe SHMS Hodoscope HV Study:
-To turn OFF PMTs from the SHMS Hodoscopes, please follow the images below:
-(The HV GUI is visible in one of the Counting House Computers, or you can ask RC)
-
-![shms_hv_gui_step1](https://user-images.githubusercontent.com/16841706/181837046-c341aebf-1144-4786-b6fa-c7319c1f38aa.jpg)
-![shms_hv_gui_step2](https://user-images.githubusercontent.com/16841706/181837365-0586b394-2561-4dc3-9a08-b8dd94cd2e84.jpg)
-
-![shms_hv_gui_step3](https://user-images.githubusercontent.com/16841706/181837601-96912379-2b36-4257-96cd-444e654833d9.jpg)
