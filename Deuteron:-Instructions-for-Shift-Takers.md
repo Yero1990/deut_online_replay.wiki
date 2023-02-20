@@ -9,8 +9,8 @@ import sys
 import subprocess
 subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--user', '<python_packages>'])
 
-where python packages, for example, can be: plotly_express, chart_studio, and any other exotic 
-python modules not commonly found installed in standard machines
+# where python packages, for example, can be: plotly_express, chart_studio, and any other exotic 
+# python modules not commonly found installed in standard machines
 ```
 
 ### General Instructions:
