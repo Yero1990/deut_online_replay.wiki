@@ -2,29 +2,6 @@
  NOTE: In the instructions below, the pound sign, `# `, denotes comments, 
  and the `$` denotes the user terminal command-line input
 
-### Installing python packages on cdaq (for experts)
-```sh
-# to install python packages on Hall C cdaq cluster, please use the following:
-import sys
-import subprocess
-subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--user', '<python_packages>'])
-
-# where python packages, for example, can be: plotly_express, chart_studio, and any other exotic 
-# python modules not commonly found installed in standard machines
-```
-
-### Permanently authenticating with git repositories (for experts)
-This is useful, to automatically push a self-updating runlist to GitHub repository
-so that it may be updated online and monitored live. In this particular example,
-it this feature can be used to save the `deut-2023_runlist.csv`, link it to 
-`cyero.github.io/deuteron_2023/`, run the `plot_live.py` code to update the `index.html` file, 
-commit it, and push it to GitHub .io remotely so that the interactive live monitoring plots 
-may be updated automatically each time a new run is added to the list
-
-
-
-
-
 ### General Instructions:
 Go to the main `deut_online_replay` directory on the cdaq cluster: <br>
 
@@ -205,3 +182,23 @@ information from `DEUT_OUTPUT/REPORT/` will be written to a .csv file, and the u
 `UTILS_DEUT/runlist`, 
 which the user may open to keep track of the runs being stored (but please **DO NOT** modify unless indicated otherwise)
 
+
+
+### Installing python packages on cdaq (for experts)
+```sh
+# to install python packages on Hall C cdaq cluster, please use the following:
+import sys
+import subprocess
+subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--user', '<python_packages>'])
+
+# where python packages, for example, can be: plotly_express, chart_studio, and any other exotic 
+# python modules not commonly found installed in standard machines
+```
+
+### Permanently authenticating with git repositories (for experts)
+This is useful, to automatically push a self-updating runlist to GitHub repository
+so that it may be updated online and monitored live. In this particular example,
+it this feature can be used to save the `deut-2023_runlist.csv`, link it to 
+`cyero.github.io/deuteron_2023/`, run the `plot_live.py` code to update the `index.html` file, 
+commit it, and push it to GitHub .io remotely so that the interactive live monitoring plots 
+may be updated automatically each time a new run is added to the list
