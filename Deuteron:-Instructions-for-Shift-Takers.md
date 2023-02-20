@@ -2,6 +2,16 @@
  NOTE: In the instructions below, the pound sign, `# `, denotes comments, 
  and the `$` denotes the user terminal command-line input
 
+### Installing python packages on cdaq (very useful)
+```sh
+# to install python packages on Hall C cdaq cluster, please use the following:
+import sys
+import subprocess
+subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--user', '<python_packages>'])
+
+where python packages, for example, can be: plotly_express, chart_studio, and any other exotic 
+python modules not commonly found installed in standard machines
+```
 
 ### General Instructions:
 Go to the main `deut_online_replay` directory on the cdaq cluster: <br>
