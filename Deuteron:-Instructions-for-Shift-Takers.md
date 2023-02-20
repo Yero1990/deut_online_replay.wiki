@@ -140,7 +140,7 @@ to get realistic estimates of the beam-on-target physics event rates, and extrap
 
 ```sh
 # execute deuteron sample replay script
-./run_deut_sample.sh <kin_type> <run_number> <event_number>
+./run_deut_sample.sh <ana_cut> <run_number> <event_number>
 ```  
 
 ### Deuteron Full Production Replay:
@@ -148,15 +148,15 @@ The full production replay is similar to the sample replay, but now all events a
 written to the output ROOTTree, making the process slower. Most importantly, the full replay REPORT information will be written to a .csv file automatically, where the user will be prompted to write a comment (or not) regarding any incident or observation regarding the run.
 ```sh
 # execute deuteron full replay script
-./run_deut_prod.sh <kin_type> <run_number>
+./run_deut_prod.sh <ana_cut> <run_number>
 ```
-The `<kin_type>` specifies the type of study to be done and can be one of the following: <br>
+The `<ana_cut>` specifies the analysis type cut to be done and can be one of the following: <br>
 
 * `<heep_singles>` : reserved for H(e,e') elastic singles (using ONLY SHMS singles trigger)
 * `<heep_coin>`    : reserved for H(e,e'p) elastic coincidence runs (using SHMS+HMS coincidence trigger)
 * `<deep>`         : reserved for d(e,e'p) deuteron break-up via direct proton knock-out
 
-Each of these `<kin_type>` arguments triggers very specific analysis/cuts to be done which can be modified via external input parameter files: `UTILS_DEUT/inp/set_basic_cuts_deut.inp` (changes are reserved for experts)
+Each of these `<ana_cut>` arguments triggers very specific analysis/cuts to be done which can be modified via external input parameter files: `UTILS_DEUT/inp/set_basic_cuts_deut.inp` (changes are reserved for experts)
 
 #### Technical Note on Deuteron Sample/Production Replays:
 The Deuteron sample/production replays consist of multiple steps outlined as follows:
@@ -167,7 +167,7 @@ The Deuteron sample/production replays consist of multiple steps outlined as fol
     `REPORT_OUTPUT/sample/` or `REPORT_OUTPUT/prod/` <br>
 
 * `step2` The Deuteron analysis code, `baseAnalyzer.cpp(.h)` reads the `ROOTfile` and `REPORT_OUTPUT` and does the following: 
-  * a full detailed analysis with proper `<kin_type>`-dependent event-selection cuts
+  * a full detailed analysis with proper `<ana_cut>`-dependent event-selection cuts
   * after full analysis replay, a report file will automatically be opened for evaluation by the shift crew
   * after shift crew closes report file, a .pdf file containing analysis plots will be opened for evaluation
   * the analyzed .root (histogram object) and .report (really a .txt file) files are placed under: <br>
