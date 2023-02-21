@@ -187,6 +187,10 @@ information from `DEUT_OUTPUT/REPORT/` will be written to a .csv file, and the u
 which the user may open to keep track of the runs being stored (but please **DO NOT** modify unless indicated otherwise)
 
 
+### Setting up virtual environment for installing python modules (for experts)
+Please refer to the following link:
+[https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/]
+
 
 ### Installing python packages on cdaq (for experts)
 ```sh
