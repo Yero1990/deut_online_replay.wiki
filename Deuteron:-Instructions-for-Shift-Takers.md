@@ -149,6 +149,7 @@ to get realistic estimates of the beam-on-target physics event rates, and extrap
 ### Deuteron Full Production Replay:
 The full production replay is similar to the sample replay, but now all events are replayed and many more variables will be
 written to the output ROOTTree, making the process slower. Most importantly, the full replay REPORT information will be written to a .csv file automatically, where the user will be prompted to write a comment (or not) regarding any incident or observation regarding the run.
+
 ```sh
 # execute deuteron full replay script
 ./run_deut_prod.sh <ana_cut> <run_number>
@@ -163,6 +164,7 @@ Each of these `<ana_cut>` arguments triggers very specific analysis/cuts to be d
 
 #### Technical Note on Deuteron Sample/Production Replays:
 The Deuteron sample/production replays consist of multiple steps outlined as follows:
+
 * `step1` raw data (.dat) file analyzed via Hall C (hcana) analyzer to generate .root file
   * during this stage, external calibration parameter / map files defined in the standard.database are read in by analyzer
   * raw output .root and .report files are placed under: <br>
