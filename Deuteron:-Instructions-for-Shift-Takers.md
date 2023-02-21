@@ -189,7 +189,7 @@ which the user may open to keep track of the runs being stored (but please **DO 
 
 ### Setting up virtual environment for installing python modules (for experts)
 Please refer to the following link:
-[https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/]
+[https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/](https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/)
 
 
 ### Installing python packages on cdaq (for experts)
