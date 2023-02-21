@@ -2,6 +2,9 @@
  NOTE: In the instructions below, the pound sign, `# `, denotes comments, 
  and the `$` denotes the user terminal command-line input
 
+Please refer to the following useful link:
+[https://hallcweb.jlab.org/wiki/images/2/27/Deut_run_lifecycle.pdf](https://hallcweb.jlab.org/wiki/images/2/27/Deut_run_lifecycle.pdf)
+
 ### General Instructions:
 Go to the main `deut_online_replay` directory on the cdaq cluster: <br>
 
